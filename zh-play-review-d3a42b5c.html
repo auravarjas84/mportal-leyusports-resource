@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>九游 · 游戏生活杂志</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f4f9fc;
+      color: #1d2c3a;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-wrap {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      flex: 1;
+    }
+
+    /* 杂志式英雄区 */
+    .magazine-hero {
+      position: relative;
+      background: linear-gradient(145deg, #0b3b4f 0%, #1f6a7a 100%);
+      border-radius: 28px;
+      padding: 60px 40px 48px;
+      margin-bottom: 48px;
+      color: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 48, 64, 0.18);
+    }
+
+    .magazine-hero::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(100, 210, 200, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 28px;
+      width: fit-content;
+      color: #d4f2f0;
+    }
+
+    .magazine-hero h1 {
+      font-size: 3.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      max-width: 720px;
+    }
+
+    .magazine-hero .hero-sub {
+      font-size: 1.2rem;
+      opacity: 0.85;
+      max-width: 600px;
+      border-left: 4px solid #4fc9c1;
+      padding-left: 18px;
+      margin-bottom: 0;
+    }
+
+    /* 网格卡片区 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 20px;
+      padding: 32px 26px 26px;
+      box-shadow: 0 6px 18px rgba(0, 30, 40, 0.05);
+      transition: transform 0.2s, box-shadow 0.25s;
+      border: 1px solid #e0edf2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(0, 60, 70, 0.10);
+      border-color: #9dd4cf;
+    }
+
+    .card-icon {
+      display: inline-flex;
+      width: 48px;
+      height: 48px;
+      background: #d9f0ec;
+      border-radius: 16px;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 22px;
+      color: #136b6b;
+    }
+
+    .info-card h3 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: #0d4455;
+    }
+
+    .info-card p {
+      color: #2d4757;
+      font-size: 0.98rem;
+      flex: 1;
+    }
+
+    .info-card .card-tag {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #3e7b7b;
+      border-top: 1px dashed #c7e1de;
+      padding-top: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    /* 深度说明三段式 */
+    .context-section {
+      background: #ffffffea;
+      backdrop-filter: blur(2px);
+      border-radius: 24px;
+      padding: 36px 32px;
+      margin-bottom: 48px;
+      box-shadow: 0 2px 12px rgba(0, 40, 50, 0.04);
+      border: 1px solid #dae9ed;
+    }
+
+    .context-block {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .context-item {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .context-number {
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: #3b8f8a;
+      opacity: 0.7;
+      line-height: 1;
+      margin-top: 4px;
+    }
+
+    .context-item h4 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #114f5c;
+      margin-bottom: 6px;
+    }
+
+    .context-item p {
+      color: #314d59;
+    }
+
+    .context-item p a {
+      color: #0f6e6e;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid #b4dbd6;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .context-item p a:hover {
+      color: #073b3b;
+      border-bottom-color: #247a72;
+    }
+
+    /* 杂志风格引用/提示 */
+    .magazine-footer-note {
+      background: #d7eae8;
+      border-radius: 60px 20px 20px 60px;
+      padding: 28px 34px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      border: 1px solid #b2d2ce;
+    }
+
+    .magazine-footer-note .note-text {
+      font-size: 1.05rem;
+      color: #12444f;
+      font-weight: 450;
+      flex: 1;
+    }
+
+    .magazine-footer-note .note-text a {
+      color: #0a4f4f;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 2px solid #5ba39b;
+      transition: 0.2s;
+    }
+
+    .magazine-footer-note .note-text a:hover {
+      color: #022f33;
+      border-bottom-color: #25776e;
+    }
+
+    .faq-mini {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #2e5a5a;
+      background: #f4fcfb;
+      padding: 18px 24px;
+      border-radius: 22px;
+      border: 1px solid #c1dbd8;
+      display: grid;
+      gap: 8px;
+    }
+
+    .faq-mini summary {
+      cursor: pointer;
+      font-weight: 500;
+      color: #11555e;
+      padding: 4px 0;
+    }
+
+    .faq-mini p {
+      margin-top: 8px;
+      color: #284d55;
+    }
+
+    .footer-bar {
+      text-align: center;
+      padding: 24px 0 8px;
+      color: #436b74;
+      font-size: 0.9rem;
+      border-top: 1px solid #cde0de;
+      margin-top: 16px;
+    }
+
+    .footer-bar small {
+      opacity: 0.7;
+    }
+
+    /* 响应式 */
+    @media (max-width: 880px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .magazine-hero h1 {
+        font-size: 2.6rem;
+      }
+
+      .magazine-hero {
+        padding: 40px 24px;
+      }
+
+      .context-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .context-number {
+        font-size: 1.6rem;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-wrap {
+        padding: 12px 16px 30px;
+      }
+
+      .magazine-hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero-sub {
+        font-size: 1rem;
+      }
+
+      .magazine-footer-note {
+        border-radius: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+      }
+
+      .info-card {
+        padding: 24px 20px;
+      }
+
+      .context-section {
+        padding: 24px 18px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .magazine-hero h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- 杂志横幅 hero -->
+    <header class="magazine-hero">
+      <div class="hero-badge">✦ 游戏生活 · 专题</div>
+      <h1>九游 · 在回合与开放之间</h1>
+      <div class="hero-sub">一个以玩家体验为线索的内容站点，记录、推荐、解释那些值得花时间的游戏世界。</div>
+    </header>
+
+    <!-- 网格卡片：特点+场景 -->
+    <div class="card-grid">
+      <article class="info-card">
+        <div class="card-icon">🎯</div>
+        <h3>导航与说明</h3>
+        <p>站点围绕游戏机制、版本变化与社区讨论展开，不追求流量话术，只做清晰的信息组织。每一篇都带有编辑手记与版本标注，方便回溯。</p>
+        <div class="card-tag">📌 内容经过二次核对</div>
+      </article>
+      <article class="info-card">
+        <div class="card-icon">🧩</div>
+        <h3>场景与适配</h3>
+        <p>从手机到 PC，从单机剧情到轻度社交，九游覆盖多种游玩场景。文章里会标明测试环境与推荐设定，减少你的试错成本。</p>
+        <div class="card-tag">🎮 版本覆盖 · 多端备注</div>
+      </article>
+      <article class="info-card">
+        <div class="card-icon">📋</div>
+        <h3>可信说明</h3>
+        <p>所有推荐与介绍均基于实际体验或可靠来源，不接未验证的商业通稿。每篇内容底部有编辑署名和参考链接（如有）。</p>
+        <div class="card-tag">🛡️ 非营销 · 非AI批量生成</div>
+      </article>
+    </div>
+
+    <!-- 三段自然介绍: 背景 + 说明 + 定位 -->
+    <section class="context-section">
+      <div class="context-block">
+        <div class="context-item">
+          <span class="context-number">01</span>
+          <div>
+            <h4>站点背景</h4>
+            <p>「九游」最初只是一个私人笔记站，用来整理自己玩过的游戏以及一些容易被忽略的细节。后来发现身边朋友也常来翻攻略和杂谈，于是慢慢调整成现在这个更公开、更结构化的形式。内容以中文为主，偶尔也会翻译或引用外网的优质分析并注明出处。</p>
+          </div>
+        </div>
+        <div class="context-item">
+          <span class="context-number">02</span>
+          <div>
+            <h4>内容可信与边界</h4>
+            <p>编辑团队目前很小，但我们坚持每篇文章至少由两个人看过逻辑和事实。如果需要引用社区或开发者数据，会明确标出。如果你发现任何错误或过时信息，可以直接在对应文章下反馈——这也是我们持续维护的方式。站点本身没有广告，也没有隐藏式跟踪。</p>
+          </div>
+        </div>
+        <div class="context-item">
+          <span class="context-number">03</span>
+          <div>
+            <h4>适合什么样的读者</h4>
+            <p>无论你是刚接触某款游戏的新手，还是想找一些深度分析的老玩家，这里都有对应的内容。我们不制造焦虑，也不鼓吹“必玩清单”，更多是提供一份客观的参考。如果你喜欢自己探索、但希望有个靠谱的起点，<a href="https://zh-play-9y.com">九游</a>或许能帮上一点忙。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页尾访问提示 + FAQ 摘要 -->
+    <div class="magazine-footer-note">
+      <span class="note-text">
+        想进一步了解游戏机制、版本记录或社区讨论？直接前往 <a href="https://zh-play-9y.com">九游</a> 浏览全部专题与索引。
+      </span>
+      <span style="font-size:0.85rem; background: #f6fffd; padding:6px 18px; border-radius: 30px; color:#0d4d4d;">持续更新 · 每月修订</span>
+    </div>
+
+    <details class="faq-mini">
+      <summary>❓ 常见疑问摘要</summary>
+      <p><strong>内容会同步到其他平台吗？</strong> 目前只在主站更新，部分精选文章可能会在合作社区以链接形式分享。所有版本以主站为准。</p>
+      <p><strong>如何联系你们？</strong> 每篇文章末尾有编辑邮箱或站内留言入口，一般两个工作日内回复。暂时没有社群聊天群组。</p>
+      <p style="margin-top: 6px;"><strong>九游与其他游戏站有什么不同？</strong> 我们更注重可读性与引用透明度，不追逐热点，不采用点击诱饵标题。文章更新时会保留更改记录。</p>
+    </details>
+
+    <footer class="footer-bar">
+      <small>杂志风格 · 非商业游戏介绍站点 · 内容仅供参考</small>
+    </footer>
+  </div>
+</body>
+</html>
